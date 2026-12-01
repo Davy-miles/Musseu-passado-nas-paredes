@@ -118,8 +118,8 @@ const Player = (() => {
 
     const run = kd('ShiftLeft', 'ShiftRight') || pad.run, crouch = K.KeyC || pad.crouch;
     P.crouch = damp(P.crouch, crouch ? 1 : 0, 10, dt);
-    if (K.ArrowLeft) P.yaw += dt * 1.8;
-    if (K.ArrowRight) P.yaw -= dt * 1.8;
+    if (K.ArrowLeft && !G.photo) P.yaw += dt * 1.8;      /* no modo foto ← → mudam a hora */
+    if (K.ArrowRight && !G.photo) P.yaw -= dt * 1.8;
     let f = (kd('KeyW', 'ArrowUp') ? 1 : 0) - (kd('KeyS', 'ArrowDown') ? 1 : 0) - Input.joy.y - pad.ly;
     let s = (K.KeyD ? 1 : 0) - (K.KeyA ? 1 : 0) + Input.joy.x + pad.lx;
     f = clamp(f, -1, 1); s = clamp(s, -1, 1);

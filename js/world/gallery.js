@@ -73,7 +73,9 @@ const Gallery = (() => {
 
   /** baixa a imagem tentando o arquivo principal e os alternativos */
   function fetchArt(a, width, ok, fail) {
-    const urls = [a.file].concat(a.alt || []).map((f) => WM(f, width));
+    /* artworkImageUrl (artworks.js) usa só as larguras que o Wikimedia aceita; WM fica de reserva */
+    const url = (f) => (typeof artworkImageUrl === 'function' && artworkImageUrl(f, width)) || WM(f, width);
+    const urls = [a.file].concat(a.alt || []).map(url);
     (function next(i) {
       if (i >= urls.length) { fail(); return; }
       texLoader.load(urls[i], (t) => {
