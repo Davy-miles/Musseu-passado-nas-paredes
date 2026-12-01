@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Teste do áudio — Passado nas Paredes</title>
+  <link rel="stylesheet" href="audio-demo.css">
+</head>
+<body>
+  <header>
+    <h1>Motor de áudio procedural</h1>
+    <p>Página de teste de <code>js/audio/audio.js</code>: cada botão chama uma função da API <code>Sound</code>.
+      Comece por <strong>Iniciar áudio</strong> (o navegador só libera som depois de um clique).</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>Contexto</h2>
+      <div class="row">
+        <button type="button" data-test="init" id="btn-init">Iniciar áudio</button>
+        <label>Volume <input type="range" id="volume" min="0" max="1" step="0.01" value="0.8"></label>
+        <span id="state" class="badge">parado</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>Ambiente (Sound.update a cada quadro)</h2>
+      <div class="grid">
+        <label><input type="checkbox" id="env-inside"> Dentro do museu</label>
+        <label><input type="checkbox" id="env-orbit" checked> Ouvinte girando (testa HRTF)</label>
+        <label>Distância do chafariz <input type="range" id="env-fountainDist" min="0" max="50" step="0.5" value="40"><output></output></label>
+        <label>Chuva <input type="range" id="env-rain" min="0" max="1" step="0.01" value="0"><output></output></label>
+        <label>Nuvens <input type="range" id="env-cloud" min="0" max="1" step="0.01" value="0.2"><output></output></label>
+        <label>Dia <input type="range" id="env-day" min="0" max="1" step="0.01" value="1"><output></output></label>
+        <label>Noite <input type="range" id="env-night" min="0" max="1" step="0.01" value="0"><output></output></label>
+        <label>Reverberação do salão <input type="range" id="env-reverb" min="0" max="1" step="0.01" value="0.8"><output></output></label>
+      </div>
+    </section>
+
+    <section>
+      <h2>Passos</h2>
+      <div class="row" id="steps"></div>
+      <div class="row" id="runs"></div>
+      <div class="row" id="lands"></div>
+    </section>
+
+    <section>
+      <h2>Interface</h2>
+      <div class="row" id="uis"></div>
+    </section>
+
+    <section>
+      <h2>Eventos e objetos</h2>
+      <div class="row" id="events"></div>
+    </section>
+
+    <section>
+      <h2>Cravo</h2>
+      <div id="harp"></div>
+    </section>
+
+    <section>
+      <h2>Renderização offline (métricas)</h2>
+      <div class="row">
+        <button type="button" data-test="offline" id="btn-offline">Medir peças e efeitos</button>
+      </div>
+      <table id="metrics"><thead><tr><th>alvo</th><th>RMS</th><th>pico</th><th>NaN</th><th>ativo (s)</th><th>brilho (Hz)</th><th>duração</th></tr></thead><tbody></tbody></table>
+    </section>
+
+    <section>
+      <h2>Registro</h2>
+      <pre id="log"></pre>
+    </section>
+  </main>
+
+  <script src="../js/audio/audio.js"></script>
+  <script src="audio-demo.js"></script>
+</body>
+</html>
