@@ -127,6 +127,6 @@
   <button id="warn" class="warn" title="Avisos técnicos (clique para ver)" hidden></button>
 
   <!-- carrega o motor 3D e todos os scripts do museu, na ordem certa -->
-  <script src="js/boot.js"></script>
+  <script src="js/boot.js" onerror="document.getElementById('start').hidden=true;document.getElementById('fatal-msg').textContent='Os arquivos do museu (pastas css e js) não foram encontrados. Se você abriu o index.html de dentro do .zip, extraia a pasta inteira e abra o index.html dela.';document.getElementById('fatal').hidden=false"></script>
 </body>
 </html>

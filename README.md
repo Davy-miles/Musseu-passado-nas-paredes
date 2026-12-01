@@ -6,17 +6,13 @@ jardins, clima, ciclo de dia e noite e áudio procedural.
 
 ## Como abrir
 
-O museu precisa de internet (three.js, texturas Poly Haven e pinturas do
-Wikimedia Commons vêm da rede).
+Dê dois cliques no `index.html` (Chrome, Edge ou Firefox). Não precisa de
+servidor nem de instalar nada, só de internet: three.js, texturas Poly Haven
+e pinturas do Wikimedia Commons vêm da rede.
 
-```bash
-# na pasta do projeto
-python3 -m http.server 8000
-# abra http://localhost:8000 no Chrome, Edge ou Firefox
-```
+Mantenha as pastas `css/` e `js/` ao lado do `index.html`. Se baixou o `.zip`
+do GitHub, extraia a pasta inteira antes de abrir.
 
-Abrir o `index.html` direto do disco também deve funcionar (só há scripts
-clássicos, sem módulos ES), mas esse caminho ainda não foi testado.
 Escolha a qualidade na tela inicial: **Baixa** para notebooks simples,
 **Ultra (RTX)** para placas de vídeo dedicadas.
 
@@ -76,15 +72,15 @@ Cada arquivo começa com um comentário explicando o que faz e o que exporta.
 
 ## Testes feitos
 
-No Chrome headless (renderização por software):
+No Chrome headless (renderização por software), abrindo o `index.html` direto
+do disco e também por servidor local:
 
 - carrega sem erros no console; 58 obras penduradas, 10 livros nas vitrines;
 - caminhar e colidir funcionam (o visitante para na borda da fonte);
 - o leitor abre, pagina e vira páginas pelo teclado;
 - o menu da biblioteca abre os livros.
 
-Ainda não verificado: desempenho e aparência com placa de vídeo real, celular
-e abertura por `file://`.
+Ainda não verificado: desempenho e aparência com placa de vídeo real e celular.
 
 ## Limitações conhecidas
 
