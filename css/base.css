@@ -1,0 +1,190 @@
+/* =============================================================================
+   base.css — fundamentos visuais de toda a interface
+   -----------------------------------------------------------------------------
+   • Tokens de design (cores, fontes, sombras, camadas z-index) usados por todos
+     os outros arquivos CSS. Nenhuma cor "solta" deve aparecer fora daqui.
+   • Reset mínimo e tipografia.
+   • Componentes reutilizáveis: botões, teclas (.kbd), barras de progresso,
+     listas de itens e rolagem. Os outros arquivos apenas posicionam/compõem.
+   ========================================================================== */
+
+:root {
+  /* paleta: ouro velho, tinta e papel */
+  --gold: #c9a24a;
+  --gold-light: #e8d29a;
+  --gold-dark: #8a6a2a;
+  --gold-line: rgba(201, 162, 74, .55);
+  --gold-faint: rgba(201, 162, 74, .14);
+  --ink: #0d0b09;
+  --ink-2: #15110d;
+  --ink-3: #221b13;
+  --ink-glass: rgba(14, 11, 8, .86);
+  --paper: #f3ead6;
+  --paper-2: #e9dcc0;
+  --paper-3: #d9c9a3;
+  --text: #f3ead6;
+  --muted: #b9ac8e;
+  --muted-2: #8d8266;
+  --wine: #5a2027;
+  --ok: #8fd19a;
+  --bad: #d46a6a;
+
+  /* tipografia */
+  --font-display: 'Cinzel', Georgia, 'Times New Roman', serif;
+  --font-body: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-old: 'IM Fell English', 'Cormorant Garamond', Georgia, serif;
+  --font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* formas e sombras */
+  --radius: 3px;
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, .45);
+  --shadow-lg: 0 20px 80px rgba(0, 0, 0, .8);
+  --text-shadow: 0 1px 6px #000;
+
+  /* camadas (z-index) — uma escala única evita sobreposições acidentais */
+  --z-canvas: 0;
+  --z-hud: 10;
+  --z-controls: 20;
+  --z-photo: 25;
+  --z-fade: 30;
+  --z-menu: 45;
+  --z-start: 50;
+  --z-modal: 60;
+  --z-reader: 70;
+  --z-fatal: 99;
+
+  /* movimento */
+  --ease: cubic-bezier(.22, .61, .36, 1);
+  --fast: .18s;
+  --slow: .35s;
+}
+
+/* ---------- reset e base ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #070605;
+  color: var(--text);
+  font-family: var(--font-body);
+  user-select: none;
+}
+
+canvas.view {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-canvas);
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+[hidden] { display: none !important; }
+
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 600; margin: 0; }
+
+a { color: var(--gold-light); }
+
+/* ---------- botões ---------- */
+button { font: inherit; color: inherit; cursor: pointer; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5em;
+  padding: 8px 16px;
+  border: 1px solid var(--gold);
+  border-radius: var(--radius);
+  background: var(--ink-2);
+  color: var(--gold-light);
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: .12em;
+  text-decoration: none;
+  transition: background var(--fast) var(--ease), filter var(--fast) var(--ease), border-color var(--fast);
+}
+.btn:hover { background: var(--ink-3); }
+.btn:disabled { opacity: .45; cursor: default; }
+.btn.is-active { background: #4b3512; }
+
+.btn--primary {
+  padding: 14px 38px;
+  background: linear-gradient(#7a5a22, #4b3512);
+  color: #fff3d0;
+  font-size: 15px;
+  letter-spacing: .16em;
+}
+.btn--primary:hover { filter: brightness(1.18); background: linear-gradient(#7a5a22, #4b3512); }
+
+.btn--ghost { background: rgba(14, 11, 8, .72); border-color: var(--gold-line); }
+
+.btn--icon { padding: 6px 10px; font-size: 18px; line-height: 1; }
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
+
+/* ---------- campos ---------- */
+select.field {
+  padding: 11px 18px;
+  border: 1px solid var(--gold);
+  border-radius: var(--radius);
+  background: var(--ink-2);
+  color: var(--gold-light);
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: .14em;
+}
+
+input[type=range] { width: min(280px, 50vw); accent-color: var(--gold); }
+
+/* ---------- tecla de atalho ---------- */
+.kbd {
+  display: inline-block;
+  min-width: 1.6em;
+  margin: 0 2px;
+  padding: 0 7px;
+  border: 1px solid var(--gold);
+  border-radius: var(--radius);
+  background: #1a140d;
+  color: var(--gold-light);
+  font: 600 12px var(--font-display);
+  text-align: center;
+}
+
+/* ---------- barra de progresso ---------- */
+.progress { height: 6px; background: var(--ink-3); overflow: hidden; }
+.progress > span { display: block; height: 100%; width: 0; background: var(--gold); transition: width .3s var(--ease); }
+
+/* ---------- moldura dourada genérica (painéis, cartões, modais) ---------- */
+.frame-gold {
+  border: 1px solid var(--gold-line);
+  background: linear-gradient(rgba(14, 11, 8, .9), rgba(10, 8, 6, .94));
+  box-shadow: var(--shadow-lg);
+}
+
+/* ---------- rolagem discreta ---------- */
+.scroll { overflow: auto; scrollbar-width: thin; scrollbar-color: var(--gold-dark) transparent; }
+.scroll::-webkit-scrollbar { width: 8px; }
+.scroll::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 4px; }
+
+/* ---------- acessibilidade ---------- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
