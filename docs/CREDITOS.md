@@ -98,3 +98,31 @@ e são carregadas diretamente dos servidores da Wikimedia quando o museu é aber
 
 Catálogo técnico (nomes de arquivo, dimensões e fontes das medidas):
 [`js/data/artworks.js`](../js/data/artworks.js).
+
+---
+
+## Textos dos livros
+
+Trechos originais copiados do **Wikisource** (domínio público), com a grafia
+da edição transcrita; o link de cada trecho aparece no leitor ("fonte") e em
+[`js/data/books.js`](../js/data/books.js). Traduções e comentários são deste projeto.
+
+- **pt.wikisource**: *Os Lusíadas* (grafia atualizada), sonetos de Camões
+  (edição de 1843), Sá de Miranda (edições de 1516 e 1885).
+- **fr.wikisource**: *Le Cid* (ed. Ginn, 1912), *Le Misanthrope* (ed. Louandre, 1910),
+  *Andromaque* (ed. Didot, 1854), Boileau: *L’Art poétique* e *Épître IX*.
+- **it.wikisource**: *Canzoniere* de Petrarca. **la.wikisource**: *Ars poetica* de Horácio.
+- **de.wikisource**: frases de Winckelmann citadas no verbete da
+  *Allgemeine Deutsche Biographie* (1898); o ensaio de 1755 não está transcrito.
+- *Castro* (António Ferreira) e a *Carta a El-Rei D. João III* (Sá de Miranda)
+  não têm transcrição no Wikisource e ficaram de fora.
+
+## Música e sons
+
+- Minuetos em Sol maior e Sol menor, BWV Anh. 114 e 115 (Christian Petzold),
+  partituras do [Mutopia Project](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=75)
+  ([id 76](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=76)), edição
+  baseada na Bach-Gesellschaft (domínio público), conferidas com outras transcrições.
+  O cravo é sintetizado no navegador.
+- Todos os demais sons (passos, chuva, trovão, sinos, portas, ambiente) são
+  gerados por síntese em tempo real ([`js/audio/audio.js`](../js/audio/audio.js)); não há gravações.
