@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<!--
+  Passado nas Paredes — Museu do Classicismo
+  -------------------------------------------------------------------------
+  Este arquivo contém apenas a ESTRUTURA da página (HTML).
+    • Estilos ............ css/*.css   (base.css define as cores e fontes)
+    • Comportamento ...... js/**/*.js  (carregados em ordem por js/boot.js)
+  Para jogar basta abrir este arquivo no navegador (Chrome, Edge ou Firefox)
+  com internet: o motor 3D, as texturas, os modelos e as pinturas vêm da rede.
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="description" content="Museu virtual 3D sobre o Classicismo: pinturas reais, livros para ler, esculturas e jardins.">
+  <title>Passado nas Paredes — Museu do Classicismo</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/start.css">
+  <link rel="stylesheet" href="css/hud.css">
+  <link rel="stylesheet" href="css/menu.css">
+  <link rel="stylesheet" href="css/reader.css">
+</head>
+<body>
+
+  <!-- ===================== erro fatal (motor 3D não carregou) ===================== -->
+  <div id="fatal" class="fatal" role="alert" hidden>
+    <h2>Não foi possível iniciar o museu</h2>
+    <p id="fatal-msg">O motor 3D (three.js) não pôde ser baixado.</p>
+    <p>Este museu precisa de internet para baixar as bibliotecas, as texturas e as obras. Verifique a conexão e recarregue a página.</p>
+    <button class="btn" onclick="location.reload()">RECARREGAR</button>
+  </div>
+
+  <!-- ===================== tela inicial ===================== -->
+  <section id="start" class="start" aria-label="Tela inicial">
+    <h1 class="start__title">PASSADO NAS PAREDES</h1>
+    <p class="start__sub">Museu do Classicismo · arte e literatura do Renascimento ao Neoclassicismo</p>
+    <div class="start__rule"></div>
+
+    <div class="start__row">
+      <label class="sr-only" for="quality">Qualidade gráfica</label>
+      <select id="quality" class="field" title="Qualidade gráfica">
+        <option value="low">Qualidade: Baixa</option>
+        <option value="med">Qualidade: Média</option>
+        <option value="high">Qualidade: Alta</option>
+        <option value="ultra">Qualidade: Ultra (RTX)</option>
+      </select>
+      <button id="enter" class="btn btn--primary" disabled>CARREGANDO…</button>
+    </div>
+
+    <div class="progress start__progress"><span id="load-bar"></span></div>
+    <div id="load-text" class="start__status">Preparando…</div>
+
+    <div class="start__keys">
+      <b>W A S D</b> andar · <b>SHIFT</b> correr · <b>C</b> agachar · <b>ESPAÇO</b> pular · <b>MOUSE</b> olhar ·
+      <b>E</b> interagir (inspecionar, ler, sentar, tocar) · <b>Z</b> zoom · <b>F</b> lanterna<br>
+      <b>TAB</b> menu · <b>B</b> biblioteca · <b>H</b> ajuda · <b>P</b> modo foto · <b>N</b> visita guiada<br>
+      <b>CONTROLE</b>: analógico esquerdo anda · direito olha · A interage · Start abre o menu
+    </div>
+  </section>
+
+  <!-- ===================== HUD (informações sobre a cena) ===================== -->
+  <div id="hud" class="hud" hidden>
+    <div id="crosshair" class="crosshair"></div>
+    <div id="prompt" class="prompt" aria-live="polite"></div>
+
+    <div class="hud__status">
+      <div id="area" class="hud__area"></div>
+      <div id="clock" class="hud__clock"></div>
+      <div id="progress" class="hud__progress"></div>
+    </div>
+
+    <div id="compass" class="compass" aria-hidden="true"></div>
+    <canvas id="minimap" class="minimap" width="340" height="340" aria-hidden="true"></canvas>
+
+    <article id="card" class="card frame-gold" aria-live="polite">
+      <h2 class="card__title"></h2>
+      <small class="card__meta"></small>
+      <p class="card__text"></p>
+      <i class="card__tip"></i>
+    </article>
+
+    <div id="toast" class="toast" role="status"></div>
+    <div id="stamp" class="stamp" aria-hidden="true"></div>
+  </div>
+
+  <!-- ===================== botões de toque e de inspeção ===================== -->
+  <div id="controls" class="controls">
+    <button id="ctl-action" class="btn btn--ghost ctl ctl--action" hidden>INTERAGIR</button>
+    <button id="ctl-exit" class="btn btn--ghost ctl ctl--exit" hidden>SAIR</button>
+    <button id="ctl-zoom-in" class="btn btn--ghost btn--icon ctl ctl--zin" aria-label="Aproximar" hidden>+</button>
+    <button id="ctl-zoom-out" class="btn btn--ghost btn--icon ctl ctl--zout" aria-label="Afastar" hidden>−</button>
+    <button id="ctl-scan" class="btn btn--ghost ctl ctl--scan" hidden>VER ESCANEAMENTO 3D</button>
+    <div id="joystick" class="joystick" hidden><span></span></div>
+  </div>
+
+  <nav id="bar" class="bar" aria-label="Atalhos" hidden></nav>
+
+  <!-- ===================== painéis sobrepostos ===================== -->
+  <div id="menu" class="panel frame-gold" role="dialog" aria-modal="true" aria-label="Menu do museu" hidden></div>
+
+  <!-- leitor de livros (montado por js/ui/reader.js) -->
+  <div id="reader" class="reader" hidden></div>
+
+  <div id="scan" class="scan frame-gold" role="dialog" aria-modal="true" hidden>
+    <header class="scan__head">
+      <span id="scan-title"></span>
+      <a id="scan-link" target="_blank" rel="noopener">abrir no site ↗</a>
+      <button id="scan-close" class="btn">FECHAR</button>
+    </header>
+    <iframe id="scan-frame" title="Escaneamento 3D" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen></iframe>
+  </div>
+
+  <div id="photo-ui" class="photo-ui" hidden>
+    <div class="photo-ui__frame"></div>
+    <div id="photo-filter" class="photo-ui__filter"></div>
+    <div class="photo-ui__hint">MODO FOTO · ENTER salva · 1–5 filtros · ← → hora do dia · P ou ESC sai</div>
+  </div>
+
+  <div id="fade" class="fade"></div>
+  <div id="flash" class="flash"></div>
+  <button id="warn" class="warn" title="Avisos técnicos (clique para ver)" hidden></button>
+
+  <!-- carrega o motor 3D e todos os scripts do museu, na ordem certa -->
+  <script src="js/boot.js"></script>
+</body>
+</html>
